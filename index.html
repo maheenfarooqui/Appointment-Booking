@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Appointment Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Book an Appointment</h1>
+
+    <form class="appointment-form">
+      <input type="text" id="patientName" placeholder="Patient Name" required />
+
+      <input type="email" id="patientEmail" placeholder="Email Address" required />
+
+      <input type="tel" id="patientPhone" placeholder="Phone Number" required />
+
+      <select required id="doctor">
+        <option value="">Select Doctor</option>
+        <option>Dr. Ahmed (Cardiologist)</option>
+        <option>Dr. Sara (Dermatologist)</option>
+        <option>Dr. Ali (General Physician)</option>
+      </select>
+
+      <input type="date" id="appointmentDate" required />
+
+      <input type="time" id="appointmentTime" required />
+
+      <textarea placeholder="Describe your problem (optional)" id="problem"></textarea>
+
+      <button type="button">Preview Appointment</button>
+      <button type="submit">Confirm Booking</button>
+    </form>
+    
+  </div>
+  <div class="appointment-card">
+  <h2>Appointment Details</h2>
+
+  <div class="row">
+    <span>Patient Name</span>
+    <p id="pName">Maheen Zuhra</p>
+  </div>
+
+  <div class="row">
+    <span>Email</span>
+    <p id="eName">maheenzuhra@gmail.com</p>
+  </div>
+
+  <div class="row">
+    <span>Phone</span>
+    <p id="tName">0300-1234567</p>
+  </div>
+
+  <div class="row">
+    <span>Doctor</span>
+    <p id="dName">Dr. Sara (Dermatologist)</p>
+  </div>
+
+  <div class="row">
+    <span>Date</span>
+    <p id="dateName">05 Feb 2026</p>
+  </div>
+
+  <div class="row">
+    <span>Time</span>
+    <p id="timeName">04:30 PM</p>
+  </div>
+
+  <div class="note">
+    <span>Problem</span>
+    <p id="problemName">Skin allergy and itching</p>
+  </div>
+
+  <div class="status">
+    <span>STATUS</span>
+    <p>Pending Confirmation</p>
+  </div>
+</div>
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="app.js"></script>
+</body>
+</html>
