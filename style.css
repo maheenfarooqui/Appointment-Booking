@@ -94,6 +94,9 @@ body {
 .status {
   margin-bottom: 14px;
 }
+#box{
+    display: none;
+}
 
 .row span,
 .note span,
@@ -104,7 +107,17 @@ body {
   margin-bottom: 4px;
   text-transform: uppercase;
 }
+#livetime{
+    color: #777;
+    font-size: 12px;
+}
+#back{
+    color: #777;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
 
+}
 .row p,
 .note p,
 .status p {

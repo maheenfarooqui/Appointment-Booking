@@ -1,87 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Appointment Booking</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointment Booking</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment-with-locales.min.js"
+      integrity="sha512-4F1cxYdMiAW98oomSLaygEwmCnIP38pb4Kx70yQYqRwLVCs3DbRumfBq82T08g/4LJ/smbFGFpmeFlQgoDccgg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container" id="box">
+      <h1>Book an Appointment</h1>
 
-  <div class="container">
-    <h1>Book an Appointment</h1>
+      <form class="appointment-form">
+        <input type="text" id="patientName" placeholder="Patient Name" />
 
-    <form class="appointment-form">
-      <input type="text" id="patientName" placeholder="Patient Name" required />
+        <input type="email" id="patientEmail" placeholder="Email Address" />
 
-      <input type="email" id="patientEmail" placeholder="Email Address" required />
+        <input type="tel" id="patientPhone" placeholder="Phone Number" />
 
-      <input type="tel" id="patientPhone" placeholder="Phone Number" required />
+        <select id="doctor">
+          <option value="">Select Doctor</option>
+          <option>Dr. Ahmed (Cardiologist)</option>
+          <option>Dr. Sara (Dermatologist)</option>
+          <option>Dr. Ali (General Physician)</option>
+        </select>
 
-      <select required id="doctor">
-        <option value="">Select Doctor</option>
-        <option>Dr. Ahmed (Cardiologist)</option>
-        <option>Dr. Sara (Dermatologist)</option>
-        <option>Dr. Ali (General Physician)</option>
-      </select>
+        <input type="date" id="appointmentDate" />
 
-      <input type="date" id="appointmentDate" required />
+        <input type="time" id="appointmentTime" />
 
-      <input type="time" id="appointmentTime" required />
+        <textarea
+          placeholder="Describe your problem (optional)"
+          id="problem"
+        ></textarea>
 
-      <textarea placeholder="Describe your problem (optional)" id="problem"></textarea>
+        <button type="button" onclick="preview()">Preview Appointment</button>
+        <button type="button" onclick="bookingConfirm()">
+          Confirm Booking
+        </button>
+      </form>
+    </div>
+    <div class="appointment-card" id="card">
+        
+      <h2>Appointment Details</h2>
 
-      <button type="button">Preview Appointment</button>
-      <button type="submit">Confirm Booking</button>
-    </form>
-    
-  </div>
-  <div class="appointment-card">
-  <h2>Appointment Details</h2>
+      <div class="row">
+        <span>Patient Name</span>
+        <p id="pName"></p>
+      </div>
 
-  <div class="row">
-    <span>Patient Name</span>
-    <p id="pName">Maheen Zuhra</p>
-  </div>
+      <div class="row">
+        <span>Email</span>
+        <p id="eName"></p>
+      </div>
 
-  <div class="row">
-    <span>Email</span>
-    <p id="eName">maheenzuhra@gmail.com</p>
-  </div>
+      <div class="row">
+        <span>Phone</span>
+        <p id="tName"></p>
+      </div>
 
-  <div class="row">
-    <span>Phone</span>
-    <p id="tName">0300-1234567</p>
-  </div>
+      <div class="row">
+        <span>Doctor</span>
+        <p id="dName"></p>
+      </div>
 
-  <div class="row">
-    <span>Doctor</span>
-    <p id="dName">Dr. Sara (Dermatologist)</p>
-  </div>
+      <div class="row">
+        <span>Date</span>
+        <p id="dateName"></p>
+      </div>
 
-  <div class="row">
-    <span>Date</span>
-    <p id="dateName">05 Feb 2026</p>
-  </div>
+      <div class="row">
+        <span>Time</span>
+        <p id="timeName"></p>
+      </div>
 
-  <div class="row">
-    <span>Time</span>
-    <p id="timeName">04:30 PM</p>
-  </div>
+      <div class="note">
+        <span>Problem</span>
+        <p id="problemName"></p>
+      </div>
 
-  <div class="note">
-    <span>Problem</span>
-    <p id="problemName">Skin allergy and itching</p>
-  </div>
+      <div class="status">
+        <span>STATUS</span>
+        <p>Pending Confirmation</p>
+      </div>
+      <p id="livetime">hellow</p>
+      <p id="back" onclick="backToForm()"> Back to form</p>
+    </div>
 
-  <div class="status">
-    <span>STATUS</span>
-    <p>Pending Confirmation</p>
-  </div>
-</div>
-  
-
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="app.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
